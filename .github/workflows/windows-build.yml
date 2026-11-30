@@ -137,9 +137,24 @@ jobs:
           path: C:\vcache
           key: vcpkg-${{ env.VCPKG_COMMIT }}-${{ env.OVERLAY_HASH }}-v1
 
+      - name: Fetch CUDA driver API headers for native NVIDIA VFG (build-time only, not shipped)
+        run: |
+          # VfgBackend is compiled only when cuda.h is available (VEYRA_HAVE_CUDA_DRIVER_HEADERS);
+          # the official build uses CUDA 11.4 driver headers. Take them from NVIDIA's cudart redistributable.
+          $base = 'https://developer.download.nvidia.com/compute/cuda/redist/'
+          $entry = (Invoke-RestMethod "${base}redistrib_11.4.4.json").cuda_cudart.'windows-x86_64'
+          Invoke-WebRequest "$base$($entry.relative_path)" -OutFile C:\cudart.zip
+          if ((Get-FileHash C:\cudart.zip -Algorithm SHA256).Hash -ne $entry.sha256.ToUpperInvariant()) { throw 'cudart redistributable hash mismatch' }
+          Expand-Archive C:\cudart.zip -DestinationPath C:\cudart
+          $header = Get-ChildItem C:\cudart -Recurse -File -Filter cuda.h | Select-Object -First 1
+          if (-not $header) { throw 'cuda.h not found in the cudart redistributable' }
+          Select-String -Path $header.FullName -Pattern '#define CUDA_VERSION' | Write-Host
+          "CUDA_DRIVER_INCLUDE=$($header.DirectoryName)" >> $env:GITHUB_ENV
+
       - name: Configure (preset x64-release)
         run: |
           cmake --preset x64-release -B C:\b `
+            "-DVEYRA_CUDA_DRIVER_INCLUDE_DIR=$env:CUDA_DRIVER_INCLUDE" `
             -DVEYRA_BUILD_QML_UI=ON `
             -DVEYRA_ENABLE_EXPERIMENTAL_DLSSNR=ON `
             "-DVEYRA_DLSS_SDK_ROOT=$((Resolve-Path third_party_local/nvidia/DLSS_SDK_310.9.16).Path)" `
@@ -147,6 +162,7 @@ jobs:
             -DVEYRA_LIBASS_ROOT=C:/v/installed/x64-windows-static `
             -DVEYRA_LIBDOVI_ROOT=C:/dovi `
             "-DCMAKE_PREFIX_PATH=$env:QT_ROOT_DIR"
+          if (-not (Select-String -Path C:\b\build.ninja -Pattern 'VEYRA_HAVE_CUDA_DRIVER_HEADERS' -Quiet)) { throw 'native VFG would be compiled out (no CUDA driver headers)' }
 
       - name: Build veyra_qml_ui, virtual camera and shaders
         run: |
