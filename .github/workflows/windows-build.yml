@@ -183,6 +183,10 @@ jobs:
           } finally {
             $env:PATH = $savedPath
           }
+          # windeployqt copies the system DXC by default; the package must not ship it.
+          foreach ($dxc in 'dxcompiler.dll', 'dxil.dll') {
+            Remove-Item -LiteralPath (Join-Path $stage $dxc) -Force -ErrorAction SilentlyContinue
+          }
           foreach ($forbidden in 'dxcompiler.dll', 'dxil.dll') {
             if (Test-Path -LiteralPath (Join-Path $stage $forbidden)) {
               throw "Forbidden third-party/compiler DLL deployed into CI stage: $forbidden"
