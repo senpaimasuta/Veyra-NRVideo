@@ -1023,6 +1023,20 @@
    "tr": "%1 · şu an yaklaşık %2 fps"
   },
   {
+   "zh": "%1 · 本次运行已有 %2 句来自补丁",
+   "src": "qml/LiveTranslationDialog.qml",
+   "zh-TW": "%1 · 本次執行已有 %2 句來自補丁",
+   "en": "%1 · %2 lines from patches this session",
+   "ja": "%1 · 今回 %2 行がパッチから表示",
+   "ko": "%1 · 이번 실행에서 %2줄이 패치에서 표시됨",
+   "es": "%1 · %2 líneas de parches en esta sesión",
+   "fr": "%1 · %2 lignes issues des patchs pendant cette session",
+   "de": "%1 · %2 Zeilen aus Patches in dieser Sitzung",
+   "pt-BR": "%1 · %2 linhas de patches nesta sessão",
+   "ru": "%1 · %2 строк из патчей за этот сеанс",
+   "tr": "%1 · Bu oturumda %2 satır yamadan geldi"
+  },
+  {
    "zh": "%1 × %2 · 已输出 %3 帧 · 跳过 %4 帧",
    "src": "qml/SettingsPage.qml",
    "zh-TW": "%1 × %2 · 已輸出 %3 影格 · 跳過 %4 影格",
@@ -1049,6 +1063,20 @@
    "pt-BR": "%1 para fechar",
    "ru": "%1 Закрыть",
    "tr": "Kapatmak için %1"
+  },
+  {
+   "zh": "%1 句 · 约 %2 MB",
+   "src": "qml/LiveTranslationDialog.qml",
+   "zh-TW": "%1 句 · 約 %2 MB",
+   "en": "%1 lines · about %2 MB",
+   "ja": "%1 行 · 約 %2 MB",
+   "ko": "%1줄 · 약 %2 MB",
+   "es": "%1 líneas · unos %2 MB",
+   "fr": "%1 lignes · environ %2 Mo",
+   "de": "%1 Zeilen · etwa %2 MB",
+   "pt-BR": "%1 linhas · cerca de %2 MB",
+   "ru": "%1 строк · около %2 МБ",
+   "tr": "%1 satır · yaklaşık %2 MB"
   },
   {
    "zh": "%1 已用于 %2。",
@@ -1189,6 +1217,20 @@
    "pt-BR": "%1 itens",
    "ru": "%1 Пункты",
    "tr": "%1 öğe"
+  },
+  {
+   "zh": "%1（未安装）",
+   "src": "src/ui/GamePatches.cpp",
+   "zh-TW": "%1（未安裝）",
+   "en": "%1 (not installed)",
+   "ja": "%1（未インストール）",
+   "ko": "%1 (설치 안 됨)",
+   "es": "%1 (no instalado)",
+   "fr": "%1 (non installé)",
+   "de": "%1 (nicht installiert)",
+   "pt-BR": "%1 (não instalado)",
+   "ru": "%1 (не установлен)",
+   "tr": "%1 (kurulu değil)"
   },
   {
    "zh": "%1，主键 %2，备用键 %3",
@@ -1416,7 +1458,7 @@
   },
   {
    "zh": "10 分钟",
-   "src": "qml/SettingsPage.qml",
+   "src": "qml/PerfDiagnosticsDialog.qml",
    "zh-TW": "10 分鐘",
    "en": "10 min",
    "ja": "10 分",
@@ -7281,6 +7323,20 @@
    "tr": "Aşağı taşı"
   },
   {
+   "zh": "下载",
+   "src": "qml/LiveTranslationDialog.qml",
+   "zh-TW": "下載",
+   "en": "Download",
+   "ja": "ダウンロード",
+   "ko": "다운로드",
+   "es": "Descargar",
+   "fr": "Télécharger",
+   "de": "Herunterladen",
+   "pt-BR": "Baixar",
+   "ru": "Скачать",
+   "tr": "İndir"
+  },
+  {
    "zh": "下载 %1 MB/s",
    "src": "src/ui/bridge/Playback.cpp",
    "zh-TW": "下載 %1 MB/s",
@@ -7940,7 +7996,7 @@
   },
   {
    "zh": "串流分辨率",
-   "src": "qml/XboxSourceDialog.qml",
+   "src": "qml/XboxResolutionRow.qml",
    "zh-TW": "串流解析度",
    "en": "Stream resolution",
    "ja": "ストリーム解像度",
@@ -8833,6 +8889,20 @@
    "pt-BR": "O jogo pode enviar `ABCDEFG` e a captura entregar `AABBCCDDEEFFGG`. Dois quadros idênticos não têm movimento novo. Em Interpolação, selecione **60→30** ou **Remoção automática** para usar quadros diferentes como `A→B→C`. Em um jogo travado a 30 FPS, comece com 60→30. Se variar muito, compare a remoção automática com a taxa de quadros real do jogo.",
    "ru": "Допустим, игра выдаёт `ABCDEFG`, а захват — `AABBCCDDEEFFGG`. Две одинаковые картинки не содержат нового движения. В разделе «Интерполяция» выберите **60→30** или **Автоматическое удаление**, чтобы использовать разные кадры вроде `A→B→C`. При фиксированных 30 FPS начните с 60→30. Если частота скачет, сравните автоматическое удаление с фактической частотой кадров игры.",
    "tr": "Diyelim ki oyun `ABCDEFG` gönderiyor ve kart `AABBCCDDEEFFGG` iletiyor. İki aynı görüntü ara değerleyiciye çalışacak yeni hareket vermez. Kare Üretimi'nde **60→30** veya **Otomatik kaldırma**'yı seçin ki `A→B→C` gibi farklı karelerle çalışsın. Kilitli 30 fps bir oyunda 60→30 ile başlayın. Hız değişkense Otomatik kaldırma'yı oyunun gerçek kare hızıyla karşılaştırın."
+  },
+  {
+   "zh": "也可以把同格式的 .json 补丁放进这个目录。",
+   "src": "qml/LiveTranslationDialog.qml",
+   "zh-TW": "也可以把同格式的 .json 補丁放進這個目錄。",
+   "en": "You can also put .json patches in the same format into this folder.",
+   "ja": "同じ形式の .json パッチをこのフォルダーに置くこともできます。",
+   "ko": "같은 형식의 .json 패치를 이 폴더에 넣을 수도 있습니다.",
+   "es": "También puedes poner en esta carpeta parches .json con el mismo formato.",
+   "fr": "Vous pouvez aussi placer dans ce dossier des patchs .json au même format.",
+   "de": "Sie können auch .json-Patches im gleichen Format in diesen Ordner legen.",
+   "pt-BR": "Você também pode colocar patches .json no mesmo formato nesta pasta.",
+   "ru": "Можно также положить в эту папку патчи .json того же формата.",
+   "tr": "Aynı biçimdeki .json yamalarını bu klasöre kendiniz de koyabilirsiniz."
   },
   {
    "zh": "也可以直接点击画面",
@@ -12281,7 +12351,7 @@
   },
   {
    "zh": "删除",
-   "src": "qml/ManagePresetsDialog.qml",
+   "src": "qml/LiveTranslationDialog.qml",
    "zh-TW": "刪除",
    "en": "Delete",
    "ja": "削除",
@@ -13765,7 +13835,7 @@
   },
   {
    "zh": "双摇杆向内推",
-   "src": null,
+   "src": "qml/ConsolePadLabels.qml",
    "zh-TW": "雙搖桿向內推",
    "en": "Push both sticks inward",
    "ja": "左右のスティックを内側に倒す",
@@ -14269,7 +14339,7 @@
   },
   {
    "zh": "只检测到 %1 次有效镜头响应。请换到有纹理的静止场景再试。",
-   "src": null,
+   "src": "src/ui/StreamInputCapture.cpp",
    "zh-TW": "只偵測到 %1 次有效鏡頭反應。請換到有紋理的靜止場景再試。",
    "en": "Detected only %1 usable camera responses. Try a still scene with visible detail.",
    "ja": "カメラの有効な反応を %1 回しか検出できませんでした。模様のある静止した場所で再試行してください。",
@@ -19000,6 +19070,20 @@
    "tr": "Henüz dışa aktarma işi yok"
   },
   {
+   "zh": "尚未安装游戏补丁",
+   "src": "src/ui/GamePatches.cpp",
+   "zh-TW": "尚未安裝遊戲補丁",
+   "en": "No game patches installed yet",
+   "ja": "ゲームパッチはまだインストールされていません",
+   "ko": "설치된 게임 패치가 아직 없습니다",
+   "es": "Aún no hay parches de juegos instalados",
+   "fr": "Aucun patch de jeu installé pour l’instant",
+   "de": "Noch keine Spiel-Patches installiert",
+   "pt-BR": "Nenhum patch de jogo instalado ainda",
+   "ru": "Патчи для игр ещё не установлены",
+   "tr": "Henüz oyun yaması kurulu değil"
+  },
+  {
    "zh": "尚未打开音频输出",
    "src": "src/ui/bridge/Preferences.cpp",
    "zh-TW": "尚未開啟音訊輸出",
@@ -19729,7 +19813,7 @@
   },
   {
    "zh": "已关闭当前硬件或包不支持的效果，参数仍保留：",
-   "src": "src/ui/bridge/Preferences.cpp",
+   "src": "src/ui/QmlPlayerBridge.cpp",
    "zh-TW": "已關閉目前硬體或套件不支援的效果，參數仍保留：",
    "en": "Unavailable effects have been disabled; their parameters are preserved: ",
    "ja": "非対応の効果を無効にしました。設定値は保持されています：",
@@ -19936,6 +20020,20 @@
    "pt-BR": "Cancelado.",
    "ru": "Отменен.",
    "tr": "İptal edildi."
+  },
+  {
+   "zh": "已取消下载",
+   "src": "src/ui/GamePatches.cpp",
+   "zh-TW": "已取消下載",
+   "en": "Download canceled",
+   "ja": "ダウンロードをキャンセルしました",
+   "ko": "다운로드를 취소했습니다",
+   "es": "Descarga cancelada",
+   "fr": "Téléchargement annulé",
+   "de": "Download abgebrochen",
+   "pt-BR": "Download cancelado",
+   "ru": "Загрузка отменена",
+   "tr": "İndirme iptal edildi"
   },
   {
    "zh": "已取消启动默认预设",
@@ -20244,6 +20342,34 @@
    "pt-BR": "Instalado",
    "ru": "Установлено",
    "tr": "Kuruldu"
+  },
+  {
+   "zh": "已安装 %1 个游戏补丁",
+   "src": "src/ui/GamePatches.cpp",
+   "zh-TW": "已安裝 %1 個遊戲補丁",
+   "en": "%1 game patches installed",
+   "ja": "%1 個のゲームパッチをインストール済み",
+   "ko": "게임 패치 %1개 설치됨",
+   "es": "%1 parches de juegos instalados",
+   "fr": "%1 patchs de jeux installés",
+   "de": "%1 Spiel-Patches installiert",
+   "pt-BR": "%1 patches de jogos instalados",
+   "ru": "Установлено патчей для игр: %1",
+   "tr": "%1 oyun yaması kurulu"
+  },
+  {
+   "zh": "已安装 · %1 句",
+   "src": "qml/LiveTranslationDialog.qml",
+   "zh-TW": "已安裝 · %1 句",
+   "en": "Installed · %1 lines",
+   "ja": "インストール済み · %1 行",
+   "ko": "설치됨 · %1줄",
+   "es": "Instalado · %1 líneas",
+   "fr": "Installé · %1 lignes",
+   "de": "Installiert · %1 Zeilen",
+   "pt-BR": "Instalado · %1 linhas",
+   "ru": "Установлен · %1 строк",
+   "tr": "Kurulu · %1 satır"
   },
   {
    "zh": "已安装系统级组件，支持管理员运行的直播软件",
@@ -25707,7 +25833,7 @@
   },
   {
    "zh": "摇杆 %1% · 镜头开始转动时按空格保存 · ←／→ 暂停并微调 · Esc 取消",
-   "src": null,
+   "src": "src/ui/StreamInputCapture.cpp",
    "zh-TW": "搖桿 %1% · 鏡頭開始轉動時按空白鍵儲存 · ←／→ 暫停並微調 · Esc 取消",
    "en": "Stick %1% · Space saves when the camera starts moving · ←/→ holds and adjusts · Esc cancels",
    "ja": "スティック %1% · カメラが動き始めたら Space で保存 · ←/→ で停止して微調整 · Esc で中止",
@@ -25721,7 +25847,7 @@
   },
   {
    "zh": "摇杆发送到画面提交 · 关闭补帧 %1 ms",
-   "src": null,
+   "src": "src/ui/StreamInputCapture.cpp",
    "zh-TW": "搖桿送出到畫面提交 · 關閉補幀 %1 ms",
    "en": "Stick send to frame submission · Frame generation off %1 ms",
    "ja": "スティック送信からフレーム提出まで · フレーム生成オフ %1 ms",
@@ -27247,6 +27373,20 @@
    "tr": "Güncelleme klasörüne yazılamıyor"
   },
   {
+   "zh": "无法写入补丁目录",
+   "src": "src/ui/GamePatches.cpp",
+   "zh-TW": "無法寫入補丁目錄",
+   "en": "Cannot write to the patch folder",
+   "ja": "パッチフォルダーに書き込めません",
+   "ko": "패치 폴더에 쓸 수 없습니다",
+   "es": "No se puede escribir en la carpeta de parches",
+   "fr": "Impossible d’écrire dans le dossier des patchs",
+   "de": "In den Patch-Ordner kann nicht geschrieben werden",
+   "pt-BR": "Não é possível gravar na pasta de patches",
+   "ru": "Не удаётся записать в папку патчей",
+   "tr": "Yama klasörüne yazılamıyor"
+  },
+  {
    "zh": "无法分配媒体上下文",
    "src": "src/media/DemuxSession.cpp",
    "zh-TW": "無法配置媒體上下文",
@@ -27485,6 +27625,20 @@
    "tr": "Sanal hoparlör kurulum klasörü oluşturulamadı"
   },
   {
+   "zh": "无法创建补丁目录",
+   "src": "src/ui/GamePatches.cpp",
+   "zh-TW": "無法建立補丁目錄",
+   "en": "Cannot create the patch folder",
+   "ja": "パッチフォルダーを作成できません",
+   "ko": "패치 폴더를 만들 수 없습니다",
+   "es": "No se puede crear la carpeta de parches",
+   "fr": "Impossible de créer le dossier des patchs",
+   "de": "Der Patch-Ordner kann nicht erstellt werden",
+   "pt-BR": "Não é possível criar a pasta de patches",
+   "ru": "Не удаётся создать папку патчей",
+   "tr": "Yama klasörü oluşturulamıyor"
+  },
+  {
    "zh": "无法创建诊断文件夹：%1",
    "src": "src/ui/PerfDiagnostics.cpp",
    "zh-TW": "無法建立診斷資料夾：%1",
@@ -27584,7 +27738,7 @@
   },
   {
    "zh": "无法启动 Windows 解压工具",
-   "src": "src/ui/bridge/VirtualCaptureAudioSetup.cpp",
+   "src": "src/ui/TranslationAssets.cpp",
    "zh-TW": "無法啟動 Windows 解壓工具",
    "en": "Could not start the Windows archive tool",
    "ja": "Windows の展開ツールを起動できません",
@@ -29516,7 +29670,7 @@
   },
   {
    "zh": "更新组件",
-   "src": "qml/SettingsPage.qml",
+   "src": "qml/LiveTranslationDialog.qml",
    "zh-TW": "更新元件",
    "en": "Update components",
    "ja": "コンポーネントを更新",
@@ -30314,7 +30468,7 @@
   },
   {
    "zh": "未确认死区。请在镜头开始移动时按空格保存。",
-   "src": null,
+   "src": "src/ui/StreamInputCapture.cpp",
    "zh-TW": "未確認死區。請在鏡頭開始移動時按空白鍵儲存。",
    "en": "Dead zone was not confirmed. Press Space when the camera starts moving to save it.",
    "ja": "デッドゾーンが確定されませんでした。カメラが動き始めたら Space で保存してください。",
@@ -31825,6 +31979,34 @@
    "tr": "Pozitif değerler sesi geciktirir"
   },
   {
+   "zh": "正在下载 %1%",
+   "src": "qml/LiveTranslationDialog.qml",
+   "zh-TW": "正在下載 %1%",
+   "en": "Downloading %1%",
+   "ja": "ダウンロード中 %1%",
+   "ko": "다운로드 중 %1%",
+   "es": "Descargando %1%",
+   "fr": "Téléchargement %1%",
+   "de": "Wird heruntergeladen %1%",
+   "pt-BR": "Baixando %1%",
+   "ru": "Загрузка %1%",
+   "tr": "İndiriliyor %1%"
+  },
+  {
+   "zh": "正在下载 %1…",
+   "src": "src/ui/GamePatches.cpp",
+   "zh-TW": "正在下載 %1…",
+   "en": "Downloading %1…",
+   "ja": "%1 をダウンロード中…",
+   "ko": "%1 다운로드 중…",
+   "es": "Descargando %1…",
+   "fr": "Téléchargement de %1…",
+   "de": "%1 wird heruntergeladen…",
+   "pt-BR": "Baixando %1…",
+   "ru": "Загрузка %1…",
+   "tr": "%1 indiriliyor…"
+  },
+  {
    "zh": "正在下载更新",
    "src": "qml/UpdateDialog.qml",
    "zh-TW": "正在下載更新",
@@ -32539,6 +32721,20 @@
    "tr": "Sunucu kontrol ediliyor…"
   },
   {
+   "zh": "正在检查补丁…",
+   "src": "src/ui/GamePatches.cpp",
+   "zh-TW": "正在檢查補丁…",
+   "en": "Checking the patch…",
+   "ja": "パッチを確認中…",
+   "ko": "패치 확인 중…",
+   "es": "Comprobando el parche…",
+   "fr": "Vérification du patch…",
+   "de": "Patch wird geprüft…",
+   "pt-BR": "Verificando o patch…",
+   "ru": "Проверка патча…",
+   "tr": "Yama kontrol ediliyor…"
+  },
+  {
    "zh": "正在检测渲染分辨率…",
    "src": "src/ui/bridge/Status.cpp",
    "zh-TW": "正在偵測渲染解析度…",
@@ -32554,7 +32750,7 @@
   },
   {
    "zh": "正在测量画面响应 %1% · Esc 取消",
-   "src": null,
+   "src": "src/ui/StreamInputCapture.cpp",
    "zh-TW": "正在測量畫面反應 %1% · Esc 取消",
    "en": "Measuring video response %1% · Esc cancels",
    "ja": "映像応答を測定中 %1% · Esc で中止",
@@ -32610,7 +32806,7 @@
   },
   {
    "zh": "正在等待游戏画面 · Esc 取消",
-   "src": null,
+   "src": "src/ui/StreamInputCapture.cpp",
    "zh-TW": "正在等待遊戲畫面 · Esc 取消",
    "en": "Waiting for game video · Esc cancels",
    "ja": "ゲーム映像を待っています · Esc で中止",
@@ -33562,7 +33758,7 @@
   },
   {
    "zh": "没有检测到足够的镜头转动。确认手柄已连接、角色能转动视角，也可以手动测死区。",
-   "src": null,
+   "src": "src/ui/StreamInputCapture.cpp",
    "zh-TW": "沒有偵測到足夠的鏡頭轉動。確認手把已連線、角色能轉動視角，也可以手動測死區。",
    "en": "Too little camera movement was detected. Check the controller connection and make sure you can turn the camera in-game. You can also measure the dead zone manually.",
    "ja": "カメラの回転量が不足しています。コントローラーが接続され、ゲーム内で視点を動かせることを確認してください。デッドゾーンを手動で測ることもできます。",
@@ -34275,6 +34471,20 @@
    "tr": "Oyun içi dikey ölü bölge"
   },
   {
+   "zh": "游戏补丁",
+   "src": "qml/LiveTranslationDialog.qml",
+   "zh-TW": "遊戲補丁",
+   "en": "Game patch",
+   "ja": "ゲームパッチ",
+   "ko": "게임 패치",
+   "es": "Parche del juego",
+   "fr": "Patch du jeu",
+   "de": "Spiel-Patch",
+   "pt-BR": "Patch do jogo",
+   "ru": "Патч игры",
+   "tr": "Oyun yaması"
+  },
+  {
    "zh": "源 %1 fps",
    "src": "src/ui/bridge/Status.cpp",
    "zh-TW": "源 %1 fps",
@@ -34430,7 +34640,7 @@
   },
   {
    "zh": "滚轮向上",
-   "src": "qml/KeyCap.qml",
+   "src": "qml/ControllerDiagram.qml",
    "zh-TW": "滾輪向上",
    "en": "Wheel up",
    "ja": "ホイール 上",
@@ -34444,7 +34654,7 @@
   },
   {
    "zh": "滚轮向下",
-   "src": "qml/KeyCap.qml",
+   "src": "qml/ControllerDiagram.qml",
    "zh-TW": "滾輪向下",
    "en": "Wheel down",
    "ja": "ホイール 下",
@@ -34458,7 +34668,7 @@
   },
   {
    "zh": "滚轮向右",
-   "src": "qml/KeyCap.qml",
+   "src": "qml/ControllerDiagram.qml",
    "zh-TW": "滾輪向右",
    "en": "Wheel right",
    "ja": "ホイール 右",
@@ -34472,7 +34682,7 @@
   },
   {
    "zh": "滚轮向左",
-   "src": "qml/KeyCap.qml",
+   "src": "qml/ControllerDiagram.qml",
    "zh-TW": "滾輪向左",
    "en": "Wheel left",
    "ja": "ホイール 左",
@@ -34903,6 +35113,20 @@
    "pt-BR": "Compensação ambiente: adicione alguns em uma sala brilhante; não use nenhum em uma sala escura",
    "ru": "Окружающая компенсация: добавьте немного в светлую комнату; не используйте в темной комнате",
    "tr": "Ortam telafisi: aydınlık odada biraz ekleyin; karanlık odada hiç kullanmayın"
+  },
+  {
+   "zh": "现成游戏补丁",
+   "src": "qml/LiveTranslationDialog.qml",
+   "zh-TW": "現成遊戲補丁",
+   "en": "Ready-made game patches",
+   "ja": "既製のゲームパッチ",
+   "ko": "기성 게임 패치",
+   "es": "Parches de juegos listos",
+   "fr": "Patchs de jeux prêts à l’emploi",
+   "de": "Fertige Spiel-Patches",
+   "pt-BR": "Patches de jogos prontos",
+   "ru": "Готовые патчи для игр",
+   "tr": "Hazır oyun yamaları"
   },
   {
    "zh": "生成帧被跳过或丢弃（补帧没赶上）",
@@ -35340,7 +35564,7 @@
   },
   {
    "zh": "画面尚未就绪。请先进入游戏并确认画面正常播放。",
-   "src": null,
+   "src": "src/ui/StreamInputCapture.cpp",
    "zh-TW": "畫面尚未就緒。請先進入遊戲並確認畫面正常播放。",
    "en": "Game video is not ready. Enter the game and make sure the video is playing.",
    "ja": "映像の準備ができていません。ゲームに入り、映像が再生されていることを確認してください。",
@@ -36684,7 +36908,7 @@
   },
   {
    "zh": "空格",
-   "src": "qml/KeyCap.qml",
+   "src": "qml/ControllerDiagram.qml",
    "zh-TW": "空白鍵",
    "en": "Space",
    "ja": "スペース",
@@ -36880,7 +37104,7 @@
   },
   {
    "zh": "站在原地，面向有纹理的静止场景。点击下方按钮返回游戏开始测试。",
-   "src": null,
+   "src": "src/ui/StreamInputCapture.cpp",
    "zh-TW": "站在原地，面向有紋理的靜止場景。點擊下方按鈕返回遊戲開始測試。",
    "en": "Stand still and face a scene with visible detail. Use the button below to return to the game and start the test.",
    "ja": "その場に立ち止まり、模様のある静止した場所に向いてください。下のボタンでゲームに戻り、テストを開始します。",
@@ -39161,6 +39385,20 @@
    "tr": "Otomatik (önce PCM, gerektiğinde bit akışı çözme)"
   },
   {
+   "zh": "自动（全部已安装的补丁）",
+   "src": "src/ui/GamePatches.cpp",
+   "zh-TW": "自動（全部已安裝的補丁）",
+   "en": "Automatic (all installed patches)",
+   "ja": "自動（インストール済みのすべてのパッチ）",
+   "ko": "자동 (설치된 모든 패치)",
+   "es": "Automático (todos los parches instalados)",
+   "fr": "Automatique (tous les patchs installés)",
+   "de": "Automatisch (alle installierten Patches)",
+   "pt-BR": "Automático (todos os patches instalados)",
+   "ru": "Автоматически (все установленные патчи)",
+   "tr": "Otomatik (kurulu tüm yamalar)"
+  },
+  {
    "zh": "自动（按分辨率）",
    "src": "include/veyra/source/CaptureBuffer.h",
    "zh-TW": "自動（按解析度）",
@@ -40671,6 +40909,62 @@
    "pt-BR": "Câmera virtual: dispositivo gráfico desconectado. Reabrir a mídia.",
    "ru": "Виртуальная камера: графическое устройство отключено.",
    "tr": "Sanal kamera: grafik cihazının bağlantısı kesildi. Medyayı yeniden açın."
+  },
+  {
+   "zh": "补丁下载失败：%1",
+   "src": "src/ui/GamePatches.cpp",
+   "zh-TW": "補丁下載失敗：%1",
+   "en": "Patch download failed: %1",
+   "ja": "パッチのダウンロードに失敗しました：%1",
+   "ko": "패치 다운로드 실패: %1",
+   "es": "Error al descargar el parche: %1",
+   "fr": "Échec du téléchargement du patch : %1",
+   "de": "Patch-Download fehlgeschlagen: %1",
+   "pt-BR": "Falha ao baixar o patch: %1",
+   "ru": "Не удалось скачать патч: %1",
+   "tr": "Yama indirilemedi: %1"
+  },
+  {
+   "zh": "补丁文件无效：%1",
+   "src": "src/ui/GamePatches.cpp",
+   "zh-TW": "補丁檔案無效：%1",
+   "en": "Invalid patch file: %1",
+   "ja": "無効なパッチファイル：%1",
+   "ko": "잘못된 패치 파일: %1",
+   "es": "Archivo de parche no válido: %1",
+   "fr": "Fichier de patch non valide : %1",
+   "de": "Ungültige Patch-Datei: %1",
+   "pt-BR": "Arquivo de patch inválido: %1",
+   "ru": "Недопустимый файл патча: %1",
+   "tr": "Geçersiz yama dosyası: %1"
+  },
+  {
+   "zh": "补丁来自 GameTranslator 社区（gitlab.com/sefflex/GameTranslator），译文由各补丁作者整理。",
+   "src": "qml/LiveTranslationDialog.qml",
+   "zh-TW": "補丁來自 GameTranslator 社群（gitlab.com/sefflex/GameTranslator），譯文由各補丁作者整理。",
+   "en": "Patches come from the GameTranslator community (gitlab.com/sefflex/GameTranslator); each patch author prepared the translations.",
+   "ja": "パッチは GameTranslator コミュニティ（gitlab.com/sefflex/GameTranslator）のもので、訳文は各パッチ作者が用意したものです。",
+   "ko": "패치는 GameTranslator 커뮤니티(gitlab.com/sefflex/GameTranslator)에서 제공하며, 번역은 각 패치 작성자가 준비했습니다.",
+   "es": "Los parches provienen de la comunidad de GameTranslator (gitlab.com/sefflex/GameTranslator); cada autor preparó sus traducciones.",
+   "fr": "Les patchs proviennent de la communauté GameTranslator (gitlab.com/sefflex/GameTranslator) ; chaque auteur a préparé ses traductions.",
+   "de": "Die Patches stammen aus der GameTranslator-Community (gitlab.com/sefflex/GameTranslator); die Übersetzungen stammen von den jeweiligen Patch-Autoren.",
+   "pt-BR": "Os patches vêm da comunidade GameTranslator (gitlab.com/sefflex/GameTranslator); cada autor preparou suas traduções.",
+   "ru": "Патчи предоставлены сообществом GameTranslator (gitlab.com/sefflex/GameTranslator); переводы подготовили авторы патчей.",
+   "tr": "Yamalar GameTranslator topluluğundan gelir (gitlab.com/sefflex/GameTranslator); çevirileri her yamanın kendi yazarları hazırladı."
+  },
+  {
+   "zh": "补丁目录",
+   "src": "qml/LiveTranslationDialog.qml",
+   "zh-TW": "補丁目錄",
+   "en": "Patch folder",
+   "ja": "パッチフォルダー",
+   "ko": "패치 폴더",
+   "es": "Carpeta de parches",
+   "fr": "Dossier des patchs",
+   "de": "Patch-Ordner",
+   "pt-BR": "Pasta de patches",
+   "ru": "Папка патчей",
+   "tr": "Yama klasörü"
   },
   {
    "zh": "补帧",
@@ -43389,6 +43683,20 @@
    "tr": "%1 kelime okundu ama ortalanmış bir altyazıya benzemiyor"
   },
   {
+   "zh": "读到的英文字幕若在补丁中，立即显示补丁里的译文，无需等待翻译；补丁中没有的句子仍由所选翻译方式翻译。",
+   "src": "qml/LiveTranslationDialog.qml",
+   "zh-TW": "讀到的英文字幕若在補丁中，立即顯示補丁裡的譯文，無需等待翻譯；補丁中沒有的句子仍由所選翻譯方式翻譯。",
+   "en": "If a subtitle that was read is in the patch, its translation from the patch appears at once, with no wait. Lines the patch lacks still go to the selected translation method.",
+   "ja": "読み取った英語字幕がパッチにあれば、翻訳を待たずにパッチの訳文をすぐ表示します。パッチにない文は選択した翻訳方法で翻訳されます。",
+   "ko": "읽은 영어 자막이 패치에 있으면 번역을 기다리지 않고 패치의 번역을 바로 표시합니다. 패치에 없는 문장은 선택한 번역 방식으로 번역됩니다.",
+   "es": "Si un subtítulo leído está en el parche, su traducción aparece al instante, sin esperar. Las líneas que no estén en el parche se traducen con el método elegido.",
+   "fr": "Si un sous-titre lu figure dans le patch, sa traduction s’affiche aussitôt, sans attendre. Les lignes absentes du patch passent par la méthode de traduction choisie.",
+   "de": "Steht ein gelesener Untertitel im Patch, erscheint dessen Übersetzung sofort ohne Wartezeit. Zeilen, die der Patch nicht enthält, übersetzt weiterhin die gewählte Methode.",
+   "pt-BR": "Se uma legenda lida estiver no patch, a tradução do patch aparece na hora, sem espera. Linhas que o patch não tem continuam com o método de tradução escolhido.",
+   "ru": "Если прочитанный субтитр есть в патче, его перевод из патча появляется сразу, без ожидания. Строки, которых нет в патче, переводит выбранный способ перевода.",
+   "tr": "Okunan İngilizce altyazı yamada varsa yamadaki çevirisi beklemeden hemen gösterilir. Yamada olmayan satırları seçili çeviri yöntemi çevirmeye devam eder."
+  },
+  {
    "zh": "读取协商后的采集格式失败（0x{:08X}）。",
    "src": "src/source/CaptureCardSource.cpp",
    "zh-TW": "讀取協商後的擷取格式失敗（0x{:08X}）。",
@@ -45560,7 +45868,7 @@
   },
   {
    "zh": "返回游戏开始测试",
-   "src": null,
+   "src": "qml/ControllerPanelWindow.qml",
    "zh-TW": "返回遊戲開始測試",
    "en": "Return to game and start test",
    "ja": "ゲームに戻ってテスト開始",
@@ -46624,7 +46932,7 @@
   },
   {
    "zh": "选择方向后回到游戏，镜头刚开始移动时按空格保存。",
-   "src": null,
+   "src": "qml/ControllerFeelPage.qml",
    "zh-TW": "選擇方向後回到遊戲，鏡頭剛開始移動時按空白鍵儲存。",
    "en": "Pick an axis and return to the game. Press Space to save as soon as the camera moves.",
    "ja": "方向を選んでゲームに戻り、カメラが動き始めたら Space で保存します。",
@@ -47968,7 +48276,7 @@
   },
   {
    "zh": "重新连接后生效。1440p 需要 Xbox Series X|S、支持的系统版本，以及 1440p 或 4K 主机显示设置。实际分辨率请查看串流统计。",
-   "src": "qml/XboxSourceDialog.qml",
+   "src": "qml/XboxResolutionRow.qml",
    "zh-TW": "重新連線後生效。1440p 需要 Xbox Series X|S、支援的系統版本，以及 1440p 或 4K 主機顯示設定。實際解析度請查看串流統計。",
    "en": "Reconnect to apply. 1440p requires an Xbox Series X|S with supported firmware and its display set to 1440p or 4K. Stream statistics show the decoded resolution.",
    "ja": "再接続後に反映されます。1440p には Xbox Series X|S、対応するシステムバージョン、本体の 1440p または 4K 表示設定が必要です。実際の解像度はストリーム統計で確認できます。",
@@ -48332,7 +48640,7 @@
   },
   {
    "zh": "镜头转动速度不稳定。可以换个场景再试，或手动测死区。",
-   "src": null,
+   "src": "src/ui/StreamInputCapture.cpp",
    "zh-TW": "鏡頭轉動速度不穩定。可以換個場景再試，或手動測死區。",
    "en": "Camera rotation speed was inconsistent. Try a different scene or measure the dead zone manually.",
    "ja": "カメラの回転速度が不安定でした。場所を変えて再試行するか、デッドゾーンを手動で測ってください。",
@@ -49074,7 +49382,7 @@
   },
   {
    "zh": "静止时画面也在移动。请面向有纹理的静止场景，松开手柄后重试。",
-   "src": null,
+   "src": "src/ui/StreamInputCapture.cpp",
    "zh-TW": "靜止時畫面也在移動。請面向有紋理的靜止場景，放開手把後重試。",
    "en": "The image moved with the stick centered. Face a still scene with visible detail, release the controller, and try again.",
    "ja": "スティックが中央にある間も映像が動いていました。模様のある静止した場所に向き、コントローラーから手を離して再試行してください。",
@@ -49116,7 +49424,7 @@
   },
   {
    "zh": "面向有纹理的静止场景。测试会自动转动镜头，约 20 秒。",
-   "src": null,
+   "src": "qml/ControllerFeelPage.qml",
    "zh-TW": "面向有紋理的靜止場景。測試會自動轉動鏡頭，約 20 秒。",
    "en": "Face a still scene with visible detail. The test turns the camera automatically and takes about 20 seconds.",
    "ja": "模様のある静止した場所に向いてください。テストは自動でカメラを回転させ、約 20 秒かかります。",
@@ -51804,7 +52112,7 @@
   },
   {
    "zh": "鼠标中键",
-   "src": "qml/KeyCap.qml",
+   "src": "qml/ControllerDiagram.qml",
    "zh-TW": "滑鼠中鍵",
    "en": "Middle mouse",
    "ja": "マウス中ボタン",
@@ -51818,7 +52126,7 @@
   },
   {
    "zh": "鼠标侧键 1",
-   "src": "qml/KeyCap.qml",
+   "src": "qml/ControllerDiagram.qml",
    "zh-TW": "滑鼠側鍵 1",
    "en": "Mouse side button 1",
    "ja": "マウス側面ボタン 1",
@@ -51832,7 +52140,7 @@
   },
   {
    "zh": "鼠标侧键 2",
-   "src": "qml/KeyCap.qml",
+   "src": "qml/ControllerDiagram.qml",
    "zh-TW": "滑鼠側鍵 2",
    "en": "Mouse side button 2",
    "ja": "マウス側面ボタン 2",
@@ -51846,7 +52154,7 @@
   },
   {
    "zh": "鼠标右键",
-   "src": "qml/KeyCap.qml",
+   "src": "qml/ControllerDiagram.qml",
    "zh-TW": "滑鼠右鍵",
    "en": "Right mouse",
    "ja": "マウス右ボタン",
@@ -51874,7 +52182,7 @@
   },
   {
    "zh": "鼠标左键",
-   "src": "qml/KeyCap.qml",
+   "src": "qml/ControllerDiagram.qml",
    "zh-TW": "滑鼠左鍵",
    "en": "Left mouse",
    "ja": "マウス左ボタン",

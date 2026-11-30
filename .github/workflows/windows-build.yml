@@ -170,6 +170,17 @@ jobs:
           $shaders = ninja -C C:\b -t targets all | ForEach-Object { ($_ -split ':')[0] } | Where-Object { $_ -match '^veyra_shader_' } | Sort-Object -Unique
           if ($shaders) { cmake --build C:\b --parallel --target @shaders }
 
+      - name: Unit tests (game patches, interface languages)
+        run: |
+          cmake --build C:\b --parallel --target veyra_game_patch_tests veyra_ui_i18n_tests
+          $env:PATH = "$env:QT_ROOT_DIR\bin;$env:PATH"
+          foreach ($name in 'veyra_game_patch_tests', 'veyra_ui_i18n_tests') {
+            $exe = Get-ChildItem C:\b -Recurse -File -Filter "$name.exe" | Select-Object -First 1
+            if (-not $exe) { throw "$name.exe not built" }
+            & $exe.FullName
+            if ($LASTEXITCODE -ne 0) { throw "$name failed ($LASTEXITCODE)" }
+          }
+
       - name: Stage portable package
         run: |
           $name = "Veyra-$($env:GITHUB_SHA.Substring(0, 10))-win64-ci-no-gpu-runtimes"

@@ -29,6 +29,9 @@ DialogLayer {
     readonly property int region: translation ? translation.screenRegion : 0
     readonly property rect customRegion: translation ? translation.customRegion : Qt.rect(0.08, 0.70, 0.84, 0.27)
 
+    // Ready-made game patches hold Turkish translations, so they only show with a Turkish target.
+    readonly property var patches: translation && translation.patches ? translation.patches : null
+    readonly property bool showPatches: supported && patches !== null && translation.targetLanguage === "tr"
     readonly property bool useVeyraAudio: translation !== null && translation.recognitionSource === 0
     readonly property bool englishOnly: useVeyraAudio && translation.recognitionModel === 0
     property bool showRecognitionFiles: false
@@ -455,6 +458,73 @@ DialogLayer {
         font.family: Theme.fontUi
         font.pixelSize: Theme.fsBody
         wrapMode: Text.Wrap
+    }
+
+    DialogSection { visible: root.showPatches; text: qsTr("现成游戏补丁") }
+    DialogGroup {
+        visible: root.showPatches
+        VRow {
+            label: qsTr("游戏补丁")
+            hintBelow: true
+            hint: qsTr("读到的英文字幕若在补丁中，立即显示补丁里的译文，无需等待翻译；补丁中没有的句子仍由所选翻译方式翻译。")
+            VSelect {
+                objectName: "live-translation-patch"
+                implicitWidth: 248
+                options: root.patches ? root.patches.options : []
+                value: root.patches ? root.languageLabel(options, root.patches.mode) : ""
+                onPicked: id => { root.patches.mode = id }
+            }
+        }
+        Repeater {
+            model: root.patches ? root.patches.catalog : []
+            delegate: VRow {
+                required property var modelData
+                Layout.fillWidth: true
+                label: modelData.title
+                hintBelow: true
+                hint: modelData.downloading ? qsTr("正在下载 %1%").arg(Math.round(modelData.progress * 100))
+                    : modelData.installed ? qsTr("已安装 · %1 句").arg(modelData.lines)
+                    : qsTr("%1 句 · 约 %2 MB").arg(modelData.lines).arg(modelData.megabytes)
+                VButton {
+                    text: modelData.downloading ? qsTr("取消下载") : modelData.installed ? qsTr("删除") : qsTr("下载")
+                    enabled: modelData.downloading || !root.patches.busy
+                    onClicked: {
+                        if (modelData.downloading) root.patches.cancelDownload()
+                        else if (modelData.installed) root.patches.remove(modelData.id)
+                        else root.patches.download(modelData.id)
+                    }
+                }
+            }
+        }
+        VRow {
+            label: qsTr("补丁目录")
+            hintBelow: true
+            hint: (root.patches ? root.patches.directory : "") + "\n"
+                + qsTr("也可以把同格式的 .json 补丁放进这个目录。")
+            VButton {
+                text: qsTr("打开目录")
+                onClicked: root.patches.openDirectory()
+            }
+        }
+        Text {
+            Layout.fillWidth: true
+            visible: text.length > 0
+            text: !root.patches ? "" : root.patches.hits > 0
+                ? qsTr("%1 · 本次运行已有 %2 句来自补丁").arg(root.patches.status).arg(root.patches.hits)
+                : root.patches.status
+            color: Theme.t2
+            font.family: Theme.fontUi
+            font.pixelSize: Theme.fsBody
+            wrapMode: Text.Wrap
+        }
+        Text {
+            Layout.fillWidth: true
+            text: qsTr("补丁来自 GameTranslator 社区（gitlab.com/sefflex/GameTranslator），译文由各补丁作者整理。")
+            color: Theme.t3
+            font.family: Theme.fontUi
+            font.pixelSize: Theme.fsSmall
+            wrapMode: Text.Wrap
+        }
     }
 
     DialogSection { id: styleSection; visible: root.supported; text: qsTr("字幕样式") }

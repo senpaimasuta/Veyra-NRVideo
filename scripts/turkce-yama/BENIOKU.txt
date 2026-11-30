@@ -15,6 +15,11 @@ KURULUM
    Ayarlar -> Arayüz dili -> Türkçe.
    Türkçe altyazı için: Canlı çeviri ayarlarında hedef dil -> Türkçe.
 
+HAZIR OYUN YAMALARI
+Canlı çeviri ayarlarında (çeviri dili Türkçeyken) "Hazır oyun yamaları" bölümü
+vardır. GTA V, RDR2, Elden Ring gibi oyunların GameTranslator topluluk
+yamalarını oradan indirin; okunan altyazı yamada varsa Türkçesi anında gösterilir.
+
 GERİ ALMA
 Geri-Al.bat dosyasına çift tıklayın; özgün program geri konur.
 

@@ -1474,6 +1474,8 @@ if(VEYRA_BUILD_QML_UI AND Qt6_FOUND)
     src/ui/AsrModels.cpp src/ui/AsrModels.h
     src/ui/AsrWorker.cpp src/ui/AsrWorker.h
     src/ui/TranslationAssets.cpp src/ui/TranslationAssets.h
+    src/ui/GamePatchLibrary.cpp src/ui/GamePatchLibrary.h
+    src/ui/GamePatches.cpp src/ui/GamePatches.h
     src/ui/WinCaptionReader.cpp src/ui/WinCaptionReader.h
     include/veyra/ui/QmlPlayerBridge.h include/veyra/ui/ThumbnailProvider.h
     # Custom: the start-up format badge, same layered-window construction.
@@ -1529,6 +1531,10 @@ if(VEYRA_BUILD_QML_UI AND Qt6_FOUND)
   set_target_properties(veyra_playback_server_tests PROPERTIES AUTOMOC ON)
   target_compile_features(veyra_playback_server_tests PRIVATE cxx_std_20)
   target_link_libraries(veyra_playback_server_tests PRIVATE veyra_base Qt6::Core Qt6::Network)
+  add_executable(veyra_game_patch_tests tests/unit/GamePatchLibraryTests.cpp src/ui/GamePatchLibrary.cpp src/ui/GamePatchLibrary.h)
+  target_compile_features(veyra_game_patch_tests PRIVATE cxx_std_20)
+  target_compile_options(veyra_game_patch_tests PRIVATE /utf-8)
+  target_link_libraries(veyra_game_patch_tests PRIVATE Qt6::Core)
   add_executable(veyra_ui_i18n_tests tests/unit/UiLanguageTests.cpp)
   target_compile_options(veyra_ui_i18n_tests PRIVATE /utf-8)
   target_link_libraries(veyra_ui_i18n_tests PRIVATE veyra_ui_i18n)

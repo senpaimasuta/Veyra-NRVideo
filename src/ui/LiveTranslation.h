@@ -2,6 +2,7 @@
 #pragma once
 
 #include "CaptionPresenter.h"
+#include "GamePatches.h"
 #include "LiveAsr.h"
 #include "LiveSentences.h"
 #include <QCache>
@@ -54,6 +55,7 @@ class LiveTranslation final : public QObject {
     Q_PROPERTY(bool downloading READ downloading NOTIFY changed)
     Q_PROPERTY(double downloadProgress READ downloadProgress NOTIFY changed)
     Q_PROPERTY(qint64 downloadBytes READ downloadBytes CONSTANT)
+    Q_PROPERTY(QObject* patches READ patches CONSTANT)
 public:
     enum Provider { Local, OpenAi, MyMemory };
     enum Source { VeyraAudio, WindowsCaptions, ScreenText };
@@ -108,6 +110,7 @@ public:
     bool downloading() const { return assets_.downloads.downloading(); }
     double downloadProgress() const { return double(assets_.downloads.received()) / double(downloadBytes()); }
     qint64 downloadBytes() const { return assets_.downloads.totalBytes(); }
+    QObject* patches() { return &patches_; }
 
     void setEnabled(bool value);
     void setProvider(int value);
@@ -172,6 +175,7 @@ private:
     void serverNotListening(qint64 now);
     bool usingGpu() const { return useGpu_ && !gpuFailed_ && assets_.vulkanInstalled(); }
     QString cacheKey(const QString& language, const QString& text) const;
+    QString patchTranslation(const QString& text, const QString& language);
     void addSentences(std::vector<LiveSentence> sentences);
     void displayTranslation(const Work& work, QString translation);
     void resetCaption();
@@ -193,6 +197,7 @@ private:
     TranslationAssets assets_;
     LiveAsr asr_;
     QSettings settings_;
+    GamePatches patches_;
     QNetworkAccessManager remoteNetwork_, localNetwork_;
     QProcess reader_, server_;
     QTimer timer_;

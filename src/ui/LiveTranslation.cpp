@@ -176,7 +176,8 @@ QRectF boundedRegion(QRectF r) {
 
 LiveTranslation::LiveTranslation(const QString& directory, QObject* parent)
     : QObject(parent), assets_(directory), asr_(directory),
-      settings_(QDir(directory).filePath(QStringLiteral("live-translation.ini")), QSettings::IniFormat) {
+      settings_(QDir(directory).filePath(QStringLiteral("live-translation.ini")), QSettings::IniFormat),
+      patches_(directory, settings_) {
     provider_ = std::clamp(settings_.value(QStringLiteral("provider"), int(Local)).toInt(), int(Local), int(MyMemory));
     sourceLanguage_ = settings_.value(QStringLiteral("source")).toString();
     targetLanguage_ = settings_.value(QStringLiteral("target"), QLocale().bcp47Name()).toString();
@@ -635,6 +636,15 @@ QString LiveTranslation::cacheKey(const QString& language, const QString& text) 
     return QString::number(provider_) + u'\n' + language + u'\n' + targetLanguage_ + u'\n' + text;
 }
 
+// Ready-made game patches hold Turkish translations of English lines; a hit is shown at once
+// and skips the engine. Anything else keeps going to the selected translation engine.
+QString LiveTranslation::patchTranslation(const QString& text, const QString& language) {
+    if (!targetLanguage_.startsWith(QLatin1String("tr"))) return {};
+    if (!language.isEmpty() && !language.startsWith(QLatin1String("en"))) return {};
+    const auto found = patches_.match(text);
+    return found ? found->text : QString{};
+}
+
 void LiveTranslation::acceptScreenLine(const QString& text) {
     if (text == screenCurrent_) return;
     const qint64 now = clock_.elapsed();
@@ -651,7 +661,8 @@ void LiveTranslation::acceptScreenLine(const QString& text) {
     screenStart_ = now;
     const QString language = screenTextLanguage();
     const auto key = cacheKey(language, text);
-    const auto direct = sameLanguageCaption(text, language, targetLanguage_);
+    auto direct = sameLanguageCaption(text, language, targetLanguage_);
+    if (direct.isEmpty()) direct = patchTranslation(text, language);
     const auto* cached = cache_.object(key);
     if (direct.isEmpty() && !cached) return;
     screenRequested_ = screenSequence_;
@@ -690,7 +701,8 @@ void LiveTranslation::addSentences(std::vector<LiveSentence> sentences) {
         if (context_.size() > 2) context_.removeFirst();
         ++sentenceCount_;
 
-        const auto direct = sameLanguageCaption(work.sentence.text, work.sentence.language, targetLanguage_);
+        auto direct = sameLanguageCaption(work.sentence.text, work.sentence.language, targetLanguage_);
+        if (direct.isEmpty()) direct = patchTranslation(work.sentence.text, work.sentence.language);
         if (!direct.isEmpty()) {
             displayTranslation(work, direct);
         } else if (const auto* cached = cache_.object(key)) {
@@ -738,6 +750,7 @@ void LiveTranslation::addSpeech(std::vector<LiveSentence> sentences) {
 
 bool LiveTranslation::resolveSpeech(const Work& work) {
     auto translation = sameLanguageCaption(work.sentence.text, work.sentence.language, targetLanguage_);
+    if (translation.isEmpty()) translation = patchTranslation(work.sentence.text, work.sentence.language);
     if (translation.isEmpty()) {
         const auto* cached = cache_.object(work.cacheKey);
         if (!cached) return false;
