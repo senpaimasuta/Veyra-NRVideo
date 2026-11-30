@@ -262,6 +262,10 @@ jobs:
           Copy-Item "$env:STAGE\veyra_qml_ui.exe" $patch
           Copy-Item scripts\turkce-yama\* $patch -Exclude RELEASE.md
           Copy-Item LICENSE $patch
+          # DLLs the Turkish build imports that an official install may not have (e.g. dovi, libcrypto).
+          # Kur.ps1 only adds the ones that are missing and never overwrites existing files.
+          New-Item -ItemType Directory -Force "$patch\ek" | Out-Null
+          Get-ChildItem $env:STAGE -File -Filter *.dll | ForEach-Object { Copy-Item $_.FullName "$patch\ek" }
           $newHash = (Get-FileHash "$patch\veyra_qml_ui.exe").Hash
           $fakeExe = "$env:SystemRoot\System32\notepad.exe"
           $fakeHash = (Get-FileHash $fakeExe).Hash
@@ -292,6 +296,49 @@ jobs:
           Invoke-Patch @('-GeriAl')
           if ((Get-FileHash "$auto\veyra_qml_ui.exe").Hash -ne $fakeHash) { throw 'automatic restore failed' }
           Remove-Item -Recurse -Force C:\yama-test, $auto
+          # Apply the patch to the real official 2.2.2 NVIDIA portable package and check that
+          # veyra_qml_ui.exe's whole import closure resolves there, then that Geri-Al restores it exactly.
+          $off = 'C:\official'
+          New-Item -ItemType Directory -Force $off | Out-Null
+          $env:GH_TOKEN = '${{ github.token }}'
+          gh release download v2.2.2 -R Likely7/Veyra-NRVideo -p '*NVIDIA*portable*.zip' -p 'SHA256SUMS.txt' -D $off
+          $offZip = Get-ChildItem "$off\*NVIDIA*portable*.zip" | Select-Object -First 1
+          $expected = (Select-String -Path "$off\SHA256SUMS.txt" -Pattern ([regex]::Escape($offZip.Name))).Line.Split(' ')[0]
+          if ((Get-FileHash $offZip.FullName).Hash -ne $expected.ToUpperInvariant()) { throw 'official package hash mismatch' }
+          Expand-Archive $offZip.FullName -DestinationPath "$off\x"
+          $offRoot = (Get-ChildItem "$off\x" -Recurse -File -Filter Veyra.exe | Select-Object -First 1).DirectoryName
+          $offExe = Get-ChildItem $offRoot -Recurse -File -Filter veyra_qml_ui.exe | Select-Object -First 1
+          Write-Host "official exe: $($offExe.FullName)"
+          $snapshot = Get-ChildItem $offRoot -Recurse -File | ForEach-Object { "{0} {1}" -f $_.FullName.Substring($offRoot.Length), (Get-FileHash $_.FullName).Hash }
+          Invoke-Patch @('-Hedef', $offRoot)
+          if ((Get-FileHash $offExe.FullName).Hash -ne $newHash) { throw 'official install was not patched' }
+          $dir = $offExe.DirectoryName
+          $queue = [System.Collections.Generic.Queue[string]]::new(); $queue.Enqueue($offExe.FullName)
+          $seen = @{}; $missing = [System.Collections.Generic.List[string]]::new()
+          while ($queue.Count -gt 0) {
+            $bin = $queue.Dequeue(); $section = ''
+            foreach ($line in (& dumpbin /nologo /dependents $bin)) {
+              if ($line -match 'Image has the following dependencies') { $section = 'load'; continue }
+              if ($line -match 'Image has the following delay load dependencies') { $section = ''; continue }
+              if ($section -ne 'load' -or $line -notmatch '^\s+(\S+\.dll)\s*$') { continue }
+              $dep = $Matches[1].ToLowerInvariant()
+              if ($seen.ContainsKey($dep)) { continue }
+              $seen[$dep] = $true
+              if ($dep -like 'api-ms-*' -or $dep -like 'ext-ms-*') { continue }
+              $local = Join-Path $dir $dep
+              if (Test-Path -LiteralPath $local) { $queue.Enqueue($local); continue }
+              if (Test-Path -LiteralPath (Join-Path "$env:SystemRoot\System32" $dep)) { continue }
+              $missing.Add("$([IO.Path]::GetFileName($bin)) -> $dep")
+            }
+          }
+          Write-Host "resolved $($seen.Count) DLLs for the patched official exe"
+          if ($missing.Count -gt 0) { throw "Patched official install is missing:`n$($missing -join "`n")" }
+          Get-Content (Join-Path $dir 'turkce-yama-eklenen.txt') | ForEach-Object { Write-Host "added: $_" }
+          Invoke-Patch @('-Hedef', $offRoot, '-GeriAl')
+          $after = Get-ChildItem $offRoot -Recurse -File | ForEach-Object { "{0} {1}" -f $_.FullName.Substring($offRoot.Length), (Get-FileHash $_.FullName).Hash }
+          $diff = Compare-Object $snapshot $after
+          if ($diff) { $diff | Out-Host; throw 'Geri-Al did not restore the official install exactly' }
+          Remove-Item -Recurse -Force $off
           Compress-Archive -Path $patch -DestinationPath 'C:\out\patch\Veyra-2.2.2-Turkce-Yama.zip'
           Get-ChildItem C:\out\patch\*.zip | ForEach-Object { "{0}  {1}" -f (Get-FileHash $_.FullName).Hash.ToLowerInvariant(), $_.Name } |
             Set-Content -Encoding utf8 C:\out\patch\SHA256SUMS.txt

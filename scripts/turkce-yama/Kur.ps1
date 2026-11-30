@@ -213,17 +213,33 @@ if (-not (Yazilabilir $hedefKlasor)) { Yonetici-Olarak-Yeniden ((Get-Item -Liter
 
 Veyra-Kapat
 
+$eklenenListe = Join-Path $hedefKlasor 'turkce-yama-eklenen.txt'
+$EkKlasor = Join-Path $Burasi 'ek'
+
+function Eklenenleri-Oku {
+    if (-not (Test-Path -LiteralPath $eklenenListe)) { return @() }
+    return @(Get-Content -LiteralPath $eklenenListe | ForEach-Object { $_.Trim() } | Where-Object { $_ -and $_ -notmatch '[\\/:]' })
+}
+
 if ($GeriAl) {
-    if (-not (Test-Path -LiteralPath $yedek)) { Hata "Yedek bulunamadı: $yedek. Yama bu klasöre kurulmamış olabilir." }
-    Copy-Item -LiteralPath $yedek -Destination $hedefExe -Force
-    Remove-Item -LiteralPath $yedek -Force
-    Remove-Item -LiteralPath (Join-Path $hedefKlasor 'turkce-yama.txt') -Force -ErrorAction SilentlyContinue
+    $eklenen = Eklenenleri-Oku
+    if (-not (Test-Path -LiteralPath $yedek) -and $eklenen.Count -eq 0) {
+        Hata "Yedek bulunamadı: $yedek. Yama bu klasöre kurulmamış olabilir."
+    }
+    if (Test-Path -LiteralPath $yedek) {
+        Copy-Item -LiteralPath $yedek -Destination $hedefExe -Force
+        Remove-Item -LiteralPath $yedek -Force
+    }
+    foreach ($ad in $eklenen) {
+        Remove-Item -LiteralPath (Join-Path $hedefKlasor $ad) -Force -ErrorAction SilentlyContinue
+    }
+    Remove-Item -LiteralPath $eklenenListe, (Join-Path $hedefKlasor 'turkce-yama.txt') -Force -ErrorAction SilentlyContinue
     Yaz ''
-    Yaz 'Tamam: özgün Veyra geri yüklendi.' 'Green'
+    Yaz ("Tamam: özgün Veyra geri yüklendi ({0} ek dosya kaldırıldı)." -f $eklenen.Count) 'Green'
     Bitir 0
 }
 
-# Sürüm kontrolü: yama yalnızca aynı sürümün DLL'leriyle güvenli.
+# Sürüm kontrolü: yama yalnızca aynı sürümün dosyalarıyla güvenli.
 if (-not (Test-Path -LiteralPath $yedek)) {
     $mevcut = Surum $hedefExe
     if ($mevcut -and -not $mevcut.StartsWith($YamaSurumu)) {
@@ -232,6 +248,24 @@ if (-not (Test-Path -LiteralPath $yedek)) {
         if (-not (Sor 'Yine de devam edilsin mi?')) { Hata 'İptal edildi.' }
     }
 }
+
+# Türkçe derlemenin istediği ama resmî pakette olmayan DLL'ler: yalnızca eksik olanlar eklenir,
+# var olan hiçbir dosyanın üzerine yazılmaz. Geri-Al bunları listeden bulup siler.
+$eklenen = [System.Collections.Generic.List[string]]::new()
+foreach ($ad in Eklenenleri-Oku) { $eklenen.Add($ad) }
+$yeniEklenen = 0
+if (Test-Path -LiteralPath $EkKlasor) {
+    foreach ($dll in @(Get-ChildItem -LiteralPath $EkKlasor -File -Filter '*.dll')) {
+        $hedefDll = Join-Path $hedefKlasor $dll.Name
+        if (Test-Path -LiteralPath $hedefDll) { continue }
+        Copy-Item -LiteralPath $dll.FullName -Destination $hedefDll
+        try { Unblock-File -LiteralPath $hedefDll } catch {}
+        if (-not $eklenen.Contains($dll.Name)) { $eklenen.Add($dll.Name) }
+        $yeniEklenen++
+    }
+}
+if ($eklenen.Count -gt 0) { $eklenen | Set-Content -LiteralPath $eklenenListe -Encoding UTF8 }
+if ($yeniEklenen -gt 0) { Yaz "$yeniEklenen eksik dosya eklendi." 'Gray' }
 
 $yeniHash = (Get-FileHash -LiteralPath $YeniExe -Algorithm SHA256).Hash
 if ((Test-Path -LiteralPath $hedefExe) -and ((Get-FileHash -LiteralPath $hedefExe -Algorithm SHA256).Hash -eq $yeniHash)) {

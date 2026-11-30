@@ -20,6 +20,9 @@ Geri-Al.bat dosyasına çift tıklayın; özgün program geri konur.
 
 NOTLAR
 - Özgün program "veyra_qml_ui.exe.orijinal" adıyla aynı klasörde saklanır.
+- Türkçe programın ihtiyaç duyup resmî pakette olmayan birkaç DLL (dovi.dll,
+  libcrypto-3-x64.dll gibi) eklenir; var olan dosyaların üzerine yazılmaz.
+  Geri-Al.bat eklenen dosyaları da siler.
 - Veyra kendini güncellerse yama kalkar; yeni sürüm için yeni yama gerekir.
 - Windows "bilinmeyen yayıncı" uyarısı verebilir: program imzasızdır
   (resmî Veyra kurucusu da imzasızdır).
