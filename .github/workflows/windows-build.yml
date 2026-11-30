@@ -255,6 +255,48 @@ jobs:
           Write-Host "veyra_qml_ui.exe  $((Get-FileHash "$stage\veyra_qml_ui.exe").Hash.ToLowerInvariant())"
           "STAGE=$stage" >> $env:GITHUB_ENV
 
+      - name: Build and smoke-test the Turkish patch (fork only)
+        run: |
+          $patch = 'C:\out\patch\Veyra-Turkce-Yama'
+          New-Item -ItemType Directory -Force $patch | Out-Null
+          Copy-Item "$env:STAGE\veyra_qml_ui.exe" $patch
+          Copy-Item scripts\turkce-yama\* $patch
+          Copy-Item LICENSE $patch
+          $newHash = (Get-FileHash "$patch\veyra_qml_ui.exe").Hash
+          $fakeExe = "$env:SystemRoot\System32\notepad.exe"
+          $fakeHash = (Get-FileHash $fakeExe).Hash
+          function Invoke-Patch([string[]]$Arguments) {
+            & powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$patch\Kur.ps1" @Arguments -Sessiz | Out-Host
+            if ($LASTEXITCODE -ne 0) { throw "Kur.ps1 $($Arguments -join ' ') exited with $LASTEXITCODE" }
+          }
+          # Portable layout with an explicit target.
+          $root = 'C:\yama-test\Veyra'
+          New-Item -ItemType Directory -Force "$root\versions\2.2.2" | Out-Null
+          Copy-Item $fakeExe "$root\versions\2.2.2\veyra_qml_ui.exe"
+          '2.2.2' | Set-Content "$root\current-version.txt"
+          Invoke-Patch @('-Hedef', $root)
+          $target = "$root\versions\2.2.2\veyra_qml_ui.exe"
+          if ((Get-FileHash $target).Hash -ne $newHash) { throw 'patch did not install the Turkish build' }
+          if ((Get-FileHash "$target.orijinal").Hash -ne $fakeHash) { throw 'patch did not back up the original' }
+          Invoke-Patch @('-Hedef', $root)
+          if ((Get-FileHash "$target.orijinal").Hash -ne $fakeHash) { throw 'second run overwrote the original backup' }
+          Invoke-Patch @('-Hedef', $root, '-GeriAl')
+          if ((Get-FileHash $target).Hash -ne $fakeHash) { throw 'restore did not put the original back' }
+          if (Test-Path "$target.orijinal") { throw 'restore left the backup behind' }
+          # Automatic discovery of a top-level install folder.
+          $auto = 'C:\Veyra-Yama-Test'
+          New-Item -ItemType Directory -Force $auto | Out-Null
+          Copy-Item $fakeExe "$auto\veyra_qml_ui.exe"
+          Invoke-Patch @()
+          if ((Get-FileHash "$auto\veyra_qml_ui.exe").Hash -ne $newHash) { throw 'automatic discovery did not patch the install' }
+          Invoke-Patch @('-GeriAl')
+          if ((Get-FileHash "$auto\veyra_qml_ui.exe").Hash -ne $fakeHash) { throw 'automatic restore failed' }
+          Remove-Item -Recurse -Force C:\yama-test, $auto
+          Compress-Archive -Path $patch -DestinationPath 'C:\out\patch\Veyra-2.2.2-Turkce-Yama.zip'
+          Get-ChildItem C:\out\patch\*.zip | ForEach-Object { "{0}  {1}" -f (Get-FileHash $_.FullName).Hash.ToLowerInvariant(), $_.Name } |
+            Set-Content -Encoding utf8 C:\out\patch\SHA256SUMS.txt
+          Get-Content C:\out\patch\SHA256SUMS.txt | Write-Host
+
       - name: Microsoft Defender scan
         run: |
           $mp = "$env:ProgramFiles\Windows Defender\MpCmdRun.exe"
@@ -270,6 +312,13 @@ jobs:
             C:\out\*.zip
             C:\out\SHA256SUMS.txt
 
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: veyra-turkce-yama
+          path: |
+            C:\out\patch\*.zip
+            C:\out\patch\SHA256SUMS.txt
+
       - name: Attest build provenance
         if: github.event_name != 'pull_request'
         uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2.4.0
@@ -277,3 +326,25 @@ jobs:
           subject-path: |
             C:\out\*.zip
             ${{ env.STAGE }}\veyra_qml_ui.exe
+
+  release-turkish-patch:
+    # Fork only: publish the Turkish patch when a v*-tr* tag is pushed.
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v') && contains(github.ref, '-tr')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6.0.0
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: veyra-turkce-yama
+          path: dist
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/* -R "$GITHUB_REPOSITORY" \
+            --title "Veyra 2.2.2 Türkçe yaması" --notes-file scripts/turkce-yama/RELEASE.md

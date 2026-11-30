@@ -1,0 +1,27 @@
+﻿Veyra Türkçe yaması (Veyra 2.2.2 için)
+======================================
+
+Bu paket resmî Veyra 2.2.2'nin arayüzünü ve canlı çeviri altyazısını Türkçe yapar.
+DLSS, XeSS, FSR, RTX Video, NR ve RIFE gibi bütün özellikler resmî kurulumunuzdan
+gelmeye devam eder; yama yalnızca veyra_qml_ui.exe dosyasını değiştirir.
+
+KURULUM
+1. Önce resmî Veyra 2.2.2'nin kurulu olduğundan emin olun
+   (https://github.com/Likely7/Veyra-NRVideo/releases/tag/v2.2.2).
+2. Bu zip'i bir klasöre çıkarın (zip'in içinden çalıştırmayın).
+3. Kur.bat dosyasına çift tıklayın. Veyra açıksa kapatılmasını isteyecek.
+   Veyra Program Files içindeyse Windows yönetici onayı sorar.
+4. Veyra'yı her zamanki gibi açın. Dil Türkçe değilse:
+   Ayarlar -> Arayüz dili -> Türkçe.
+   Türkçe altyazı için: Canlı çeviri ayarlarında hedef dil -> Türkçe.
+
+GERİ ALMA
+Geri-Al.bat dosyasına çift tıklayın; özgün program geri konur.
+
+NOTLAR
+- Özgün program "veyra_qml_ui.exe.orijinal" adıyla aynı klasörde saklanır.
+- Veyra kendini güncellerse yama kalkar; yeni sürüm için yeni yama gerekir.
+- Windows "bilinmeyen yayıncı" uyarısı verebilir: program imzasızdır
+  (resmî Veyra kurucusu da imzasızdır).
+- Kaynak kod: https://github.com/senpaimasuta/Veyra-NRVideo/tree/turkce (GPLv3)
+- Türkçe çeviri Veyra'ya da gönderildi: https://github.com/Likely7/Veyra-NRVideo/pull/446
