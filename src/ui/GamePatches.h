@@ -9,15 +9,15 @@
 #include "GamePatchLibrary.h"
 
 #include <QNetworkAccessManager>
+#include <QNetworkReply>
 #include <QObject>
 #include <QPointer>
+#include <QSaveFile>
 #include <QVariantList>
 #include <memory>
 #include <optional>
 #include <thread>
 
-class QNetworkReply;
-class QSaveFile;
 class QSettings;
 
 namespace veyra::ui {
