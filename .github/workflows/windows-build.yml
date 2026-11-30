@@ -260,7 +260,7 @@ jobs:
           $patch = 'C:\out\patch\Veyra-Turkce-Yama'
           New-Item -ItemType Directory -Force $patch | Out-Null
           Copy-Item "$env:STAGE\veyra_qml_ui.exe" $patch
-          Copy-Item scripts\turkce-yama\* $patch
+          Copy-Item scripts\turkce-yama\* $patch -Exclude RELEASE.md
           Copy-Item LICENSE $patch
           $newHash = (Get-FileHash "$patch\veyra_qml_ui.exe").Hash
           $fakeExe = "$env:SystemRoot\System32\notepad.exe"
@@ -328,9 +328,9 @@ jobs:
             ${{ env.STAGE }}\veyra_qml_ui.exe
 
   release-turkish-patch:
-    # Fork only: publish the Turkish patch when a v*-tr* tag is pushed.
+    # Fork only: every build of the turkce branch republishes the Turkish patch release.
     needs: build
-    if: startsWith(github.ref, 'refs/tags/v') && contains(github.ref, '-tr')
+    if: github.repository == 'senpaimasuta/Veyra-NRVideo' && github.ref == 'refs/heads/turkce'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -342,9 +342,13 @@ jobs:
         with:
           name: veyra-turkce-yama
           path: dist
-      - name: Create release
+      - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: v2.2.2-turkce
         run: |
-          gh release create "$GITHUB_REF_NAME" dist/* -R "$GITHUB_REPOSITORY" \
-            --title "Veyra 2.2.2 Türkçe yaması" --notes-file scripts/turkce-yama/RELEASE.md
+          if gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release delete "$TAG" -R "$GITHUB_REPOSITORY" --cleanup-tag --yes
+          fi
+          gh release create "$TAG" dist/* -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Veyra 2.2.2 Türkçe yaması" --notes-file scripts/turkce-yama/RELEASE.md --latest
