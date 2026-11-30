@@ -19,6 +19,14 @@ on:
     paths:
       - '.github/workflows/windows-build.yml'
       - 'scripts/ci/**'
+      # Fork: source changes on the turkce branch rebuild and republish the Turkish patch.
+      - 'src/**'
+      - 'include/**'
+      - 'qml/**'
+      - 'i18n/**'
+      - 'tests/unit/**'
+      - 'CMakeLists.txt'
+      - 'scripts/turkce-yama/**'
   pull_request:
     paths:
       - '.github/workflows/windows-build.yml'
